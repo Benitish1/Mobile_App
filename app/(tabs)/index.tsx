@@ -15,9 +15,9 @@ const Home: React.FC = () => {
     const fetchStudentData = async () => {
       try {
         
-        const response = await fetch('http://localhost:8080/api/student/1');
+        const response = await fetch('http://localhost:8080/students');
         const data = await response.json();
-        setStudent(data);
+        setStudent(data.length > 0 ? data[0] : null);
       } catch (error) {
         console.error('Error fetching student data:', error);
       } finally {
